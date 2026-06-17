@@ -1,0 +1,110 @@
+{
+    "cell_comparison": {
+        "rnn": {
+            "time_seconds": 0.13067913055419922,
+            "params_count": 2898,
+            "final_loss": 0.5278181042671204
+        },
+        "lstm": {
+            "time_seconds": 0.17949318885803223,
+            "params_count": 7698,
+            "final_loss": 0.5972182197570801
+        },
+        "gru": {
+            "time_seconds": 0.34908294677734375,
+            "params_count": 6098,
+            "final_loss": 0.5906448974609375
+        }
+    },
+    "gradient_norms": {
+        "before_clipping": 0.107489463531436,
+        "after_clipping": 0.107489463531436
+    },
+    "seq2seq_loss_curve": [
+        4.201110076904297,
+        3.964458179473877,
+        3.6322211265563964,
+        3.3897159576416014,
+        3.082149124145508,
+        2.865475797653198,
+        2.595124435424805,
+        2.6911102771759032,
+        2.2415044784545897,
+        2.055678129196167,
+        1.7661543130874633,
+        1.4828692436218263,
+        1.3054359197616576,
+        1.0147748231887816,
+        0.9021074652671814,
+        0.6963507294654846,
+        0.5930236756801606,
+        0.42837358713150026,
+        0.34479846358299254,
+        0.27875904440879823,
+        0.22980573177337646,
+        0.18955835402011872,
+        0.16300222277641296,
+        0.13899196535348893,
+        0.12123674750328065,
+        0.10664917677640914,
+        0.1021022543311119,
+        0.08331529647111893,
+        0.0753702700138092,
+        0.067665696144104,
+        0.06278736889362335,
+        0.05752485767006874,
+        0.05239403396844864,
+        0.04915145114064216,
+        0.04509851485490799,
+        0.042375487834215166,
+        0.03984714820981026,
+        0.03749656677246094,
+        0.03568222820758819,
+        0.03335955888032913
+    ],
+    "final_ppl": 1.0339222283340113,
+    "avg_bleu_greedy": 0.9124682650380699,
+    "avg_bleu_beam": 0.9124682650380699,
+    "eval_translations": [
+        {
+            "source": "je suis heureux",
+            "reference": "i am happy",
+            "greedy_translation": "i am happy",
+            "beam_translation": "i am happy",
+            "bleu_greedy": 0.5623413251903491,
+            "bleu_beam": 0.5623413251903491
+        },
+        {
+            "source": "tu es etudiant",
+            "reference": "you are a student",
+            "greedy_translation": "you are a student",
+            "beam_translation": "you are a student",
+            "bleu_greedy": 1.0,
+            "bleu_beam": 1.0
+        },
+        {
+            "source": "elle aime le deep learning",
+            "reference": "she loves deep learning",
+            "greedy_translation": "she loves deep learning",
+            "beam_translation": "she loves deep learning",
+            "bleu_greedy": 1.0,
+            "bleu_beam": 1.0
+        },
+        {
+            "source": "le chat dort sur le lit",
+            "reference": "the cat sleeps on the bed",
+            "greedy_translation": "the cat sleeps on the bed",
+            "beam_translation": "the cat sleeps on the bed",
+            "bleu_greedy": 1.0,
+            "bleu_beam": 1.0
+        },
+        {
+            "source": "nous apprenons le francais",
+            "reference": "we are learning french",
+            "greedy_translation": "we are learning french",
+            "beam_translation": "we are learning french",
+            "bleu_greedy": 1.0,
+            "bleu_beam": 1.0
+        }
+    ]
+}

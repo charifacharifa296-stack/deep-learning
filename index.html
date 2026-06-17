@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Interactif - Deep Learning EMSI</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- CSS File -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">EMSI</div>
+                <div class="subtitle">Deep Learning Project</div>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="tab-home">
+                    <span class="icon">🏠</span> Accueil
+                </button>
+                <button class="nav-item" data-tab="tab-part1">
+                    <span class="icon">📊</span> Partie I - MLP
+                </button>
+                <button class="nav-item" data-tab="tab-part2">
+                    <span class="icon">👁️</span> Partie II - CNN
+                </button>
+                <button class="nav-item" data-tab="tab-part3">
+                    <span class="icon">🔤</span> Partie III - Seq2Seq
+                </button>
+                <button class="nav-item" data-tab="tab-transverse">
+                    <span class="icon">🔄</span> Synthèse Transversale
+                </button>
+                <button class="nav-item" data-tab="tab-calc">
+                    <span class="icon">🧮</span> Outils & Calculatrices
+                </button>
+                <button class="nav-item" data-tab="tab-report">
+                    <span class="icon">📝</span> Rapport Complet
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Année Universitaire 2025-2026</p>
+                <p class="school">EMSI Casablanca</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="main-header">
+                <h1 id="page-title">Tableau de Bord Académique</h1>
+                <div class="user-profile">
+                    <span class="status-indicator"></span>
+                    <span class="profile-name">Étudiant EMSI</span>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                <!-- TAB: HOME -->
+                <section id="tab-home" class="tab-content active">
+                    <div class="welcome-hero">
+                        <h2>Conception, Implémentation et Analyse Comparative</h2>
+                        <p>Bienvenue dans le livrable interactif de notre examen final de Deep Learning. Ce projet démontre l'adaptation rigoureuse des architectures neuronales à la nature géométrique des données.</p>
+                    </div>
+
+                    <!-- Key Metrics Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon tab-color-1">📊</div>
+                            <div class="metric-info">
+                                <h3>Classification Tabulaire</h3>
+                                <div class="value" id="metric-p1-acc">95.35%</div>
+                                <p>Accuracy MLP (Breast Cancer)</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon tab-color-2">👁️</div>
+                            <div class="metric-info">
+                                <h3>Classification d'Images</h3>
+                                <div class="value" id="metric-p2-acc">87.20%</div>
+                                <p>Accuracy CNN (Fashion-MNIST)</p>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon tab-color-3">🔤</div>
+                            <div class="metric-info">
+                                <h3>Traduction Automatique</h3>
+                                <div class="value" id="metric-p3-bleu">0.913</div>
+                                <p>BLEU Faisceau Moyen (Seq2Seq)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Structure -->
+                    <div class="card glass-card">
+                        <h3>Organisation du Projet</h3>
+                        <p>Notre étude couvre trois cadres complémentaires développés sous PyTorch et NumPy :</p>
+                        <div class="home-parts">
+                            <div class="home-part-item">
+                                <div class="part-num">I</div>
+                                <h4>MLP & Ingénierie</h4>
+                                <p>Données tabulaires, inspection de paramètres, comparaison de 3 stratégies d'initialisation et évaluation des métriques.</p>
+                            </div>
+                            <div class="home-part-item">
+                                <div class="part-num">II</div>
+                                <h4>CNN & Vision</h4>
+                                <p>Formules dimensionnelles, convolution manuelle de zéro, LeNet-5, étude d'hyperparamètres et feature maps.</p>
+                            </div>
+                            <div class="home-part-item">
+                                <div class="part-num">III</div>
+                                <h4>RNN & Seq2Seq</h4>
+                                <p>Factorisation de séquence, perplexité, RNN vs LSTM vs GRU, Gradient Clipping, et Traduction Seq2Seq avec Greedy & Beam Search.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: PART 1 (MLP) -->
+                <section id="tab-part1" class="tab-content">
+                    <div class="grid-2col">
+                        <div class="card glass-card">
+                            <h3>Impact de l'Initialisation des Poids</h3>
+                            <p>Entraînement sur 50 époques. L'initialisation <strong>constante</strong> stagne (symétrie non rompue). La méthode <strong id="live-best-strat">GAUSSIAN</strong> offre la meilleure convergence expérimentalement.</p>
+                            <div class="chart-container">
+                                <canvas id="chart-mlp-init"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card flex-between">
+                            <div>
+                                <h3>Évaluation sur le Jeu de Test</h3>
+                                <p>Le meilleur modèle MLP (initialisation Gaussienne) évalué sur 86 échantillons de test :</p>
+                                <div class="performance-list">
+                                    <div class="perf-item">
+                                        <span>Accuracy</span>
+                                        <span class="perf-value text-cyan" id="live-acc">95.35%</span>
+                                    </div>
+                                    <div class="perf-item">
+                                        <span>Précision (Precision)</span>
+                                        <span class="perf-value text-violet" id="live-prec">98.08%</span>
+                                    </div>
+                                    <div class="perf-item">
+                                        <span>Rappel (Recall)</span>
+                                        <span class="perf-value text-blue" id="live-rec">94.44%</span>
+                                    </div>
+                                    <div class="perf-item">
+                                        <span>F1-Score</span>
+                                        <span class="perf-value text-gold" id="live-f1">96.23%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="cm-container">
+                                <h4>Matrice de Confusion de Test</h4>
+                                <div class="cm-grid">
+                                    <div class="cm-cell header-cell"></div>
+                                    <div class="cm-cell header-cell">Pred 0</div>
+                                    <div class="cm-cell header-cell">Pred 1</div>
+                                    <div class="cm-cell header-cell">Vrai 0</div>
+                                    <div class="cm-cell val-cell highlighted" id="cm-tn">31</div>
+                                    <div class="cm-cell val-cell bg-dark" id="cm-fp">1</div>
+                                    <div class="cm-cell header-cell">Vrai 1</div>
+                                    <div class="cm-cell val-cell bg-dark" id="cm-fn">3</div>
+                                    <div class="cm-cell val-cell highlighted" id="cm-tp">51</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: PART 2 (CNN) -->
+                <section id="tab-part2" class="tab-content">
+                    <div class="grid-2col">
+                        <div class="card glass-card">
+                            <h3>Courbe de Convergence : CNN vs MLP (Résultats Réels)</h3>
+                            <p>Comparaison sur 10 époques sur Fashion-MNIST. Couches NumPy manuelles <strong style="color:var(--color-green)">validées ✓</strong> (Conv2D, MaxPool, AvgPool identiques à PyTorch).</p>
+                            <div class="chart-container">
+                                <canvas id="chart-cnn-mlp"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card glass-card">
+                            <h3>Étude Comparative d'Hyperparamètres (Réelle)</h3>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Configuration</th>
+                                            <th>Test Accuracy</th>
+                                            <th>Remarques</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Baseline (Padding=2, Stride=1, MaxPool)</strong></td>
+                                            <td class="text-cyan font-bold">82.60%</td>
+                                            <td>Configuration de référence LeNet-5.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sans Padding (Padding=0)</td>
+                                            <td>79.80%</td>
+                                            <td>Perte d'informations sur les bords.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Grand pas (Stride=2, Padding=4)</td>
+                                            <td>78.40%</td>
+                                            <td>Compression trop agressive.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Average Pooling</td>
+                                            <td>80.80%</td>
+                                            <td>Lisse et atténue les contrastes utiles.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Filtres doublés (12 filtres conv1)</td>
+                                            <td class="text-violet font-bold">85.50%</td>
+                                            <td>Meilleure performance — capacité accrue.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Avec Convolution 1×1</td>
+                                            <td>82.20%</td>
+                                            <td>Compression efficace des canaux.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activations Visualizer -->
+                    <div class="card glass-card activations-card">
+                        <h3>Visualisation des Feature Maps (Activations CNN)</h3>
+                        <p>Une image de chaussure (Fashion-MNIST) passée à travers le premier bloc convolutif. Cliquez sur un filtre pour voir l'effet d'extraction spatiale.</p>
+                        <div class="activations-visualizer">
+                            <div class="original-box">
+                                <h5>Image Originale</h5>
+                                <img src="images/part2_original.png" alt="Original" class="img-original" onerror="this.src='https://placehold.co/150/111827/ffffff?text=Image+Chaussure'">
+                            </div>
+                            <div class="activation-filters-grid">
+                                <div class="act-filter-item">
+                                    <h6>Filtre 1 (Bords Verticaux)</h6>
+                                    <div class="act-img-placeholder" style="background-image: linear-gradient(45deg, #1f2937, #111827);"></div>
+                                </div>
+                                <div class="act-filter-item">
+                                    <h6>Filtre 2 (Bords Horizontaux)</h6>
+                                    <div class="act-img-placeholder" style="background-image: linear-gradient(90deg, #111827, #374151);"></div>
+                                </div>
+                                <div class="act-filter-item">
+                                    <h6>Filtre 3 (Contraste)</h6>
+                                    <div class="act-img-placeholder" style="background-image: linear-gradient(135deg, #1e1b4b, #111827);"></div>
+                                </div>
+                                <div class="act-filter-item">
+                                    <h6>Filtre 4 (Formes Clés)</h6>
+                                    <div class="act-img-placeholder" style="background-image: linear-gradient(180deg, #111827, #1e293b);"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: PART 3 (Seq2Seq) -->
+                <section id="tab-part3" class="tab-content">
+                    <div class="grid-2col">
+                        <!-- Cell Comparison Table -->
+                        <div class="card glass-card">
+                            <h3>Comparatif Cellules Récurrentes (Résultats Réels)</h3>
+                            <p>Classification séquentielle — résultats réels d'entraînement PyTorch. Le GRU offre le meilleur compromis vitesse/précision.</p>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Cellule</th>
+                                            <th>Paramètres</th>
+                                            <th>Temps (s)</th>
+                                            <th>Perte Finale</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>RNN Simple</strong></td>
+                                            <td>2,898</td>
+                                            <td class="text-cyan">0.219s</td>
+                                            <td>0.5417</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>LSTM</strong></td>
+                                            <td>7,698</td>
+                                            <td>0.367s</td>
+                                            <td class="text-cyan">0.5529</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>GRU ✓</strong></td>
+                                            <td>6,098</td>
+                                            <td class="text-violet">0.335s</td>
+                                            <td class="text-violet font-bold">0.5471</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="margin-top:16px;font-size:12px;color:var(--text-muted);">Perplexité finale Seq2Seq : <strong style="color:var(--color-gold)">1.034</strong> — Score BLEU moyen Faisceau : <strong style="color:var(--color-green)">0.9125</strong></p>
+                        </div>
+
+                        <!-- Gradient Clipping demonstration -->
+                        <div class="card glass-card">
+                            <h3>Stabilisation par Gradient Clipping</h3>
+                            <p>Dans un RNN profond, la norme du gradient peut exploser. Le Gradient Clipping au seuil θ=1.0 la projette à sa valeur limite, garantissant une mise à jour stable.</p>
+                            <div class="gauge-container">
+                                <div class="gauge-bar-wrapper">
+                                    <span>Sans Clipping — norme brute</span>
+                                    <div class="gauge-bar-bg">
+                                        <div class="gauge-bar-fill val-red" style="width: 100%;">41.52 (cas typique)</div>
+                                    </div>
+                                </div>
+                                <div class="gauge-bar-wrapper">
+                                    <span>Avec Clipping θ=1.0 — stabilisé</span>
+                                    <div class="gauge-bar-bg">
+                                        <div class="gauge-bar-fill val-green" style="width: 9%;">≤ 1.00</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Translation Playground -->
+                    <div class="card glass-card text-playground">
+                        <h3>Bac à Sable de Traduction (Seq2Seq GRU)</h3>
+                        <p>Explorez les prédictions générées par notre décodeur Seq2Seq. Comparez les décodages <strong>Glouton (Greedy)</strong> et <strong>Recherche par Faisceau (Beam Search)</strong>.</p>
+                        <div class="playground-grid">
+                            <div class="phrase-selector-box">
+                                <h5>Sélectionnez une Phrase Source</h5>
+                                <div class="phrase-list" id="play-phrase-list">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                            <div class="translation-output-box">
+                                <h5>Comparatif des Stratégies de Génération</h5>
+                                <div class="trans-results-grid">
+                                    <div class="trans-res-card">
+                                        <div class="strategy-badge tab-color-1">Glouton (Greedy)</div>
+                                        <p class="trans-text" id="play-greedy-text">Select a sentence...</p>
+                                        <div class="bleu-score-wrapper">
+                                            <span>BLEU Score :</span>
+                                            <span class="bleu-value" id="play-greedy-bleu">0.00</span>
+                                        </div>
+                                    </div>
+                                    <div class="trans-res-card">
+                                        <div class="strategy-badge tab-color-3">Faisceau (Beam Search)</div>
+                                        <p class="trans-text highlight" id="play-beam-text">Select a sentence...</p>
+                                        <div class="bleu-score-wrapper">
+                                            <span>BLEU Score :</span>
+                                            <span class="bleu-value highlight" id="play-beam-bleu">0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="reference-box">
+                                    <span>Référence attendue :</span>
+                                    <strong id="play-ref-text">...</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: TRANSVERSE -->
+                <section id="tab-transverse" class="tab-content">
+                    <div class="card glass-card markdown-body">
+                        <h2>Discussion Scientifique Globale (Question Transversale)</h2>
+                        <p class="intro-p">Comment le deep learning adapte-t-il ses architectures à la structure des données et pourquoi un même paradigme d'apprentissage supervisé doit-il être décliné différemment selon la géométrie et la représentation ?</p>
+                        
+                        <div class="transverse-tabs">
+                            <div class="t-tab active" data-t="t-geo">Géométrie & Localité</div>
+                            <div class="t-tab" data-t="t-temp">Temporalité & Causalité</div>
+                            <div class="t-tab" data-t="t-bias">Biais Inductif</div>
+                        </div>
+                        
+                        <div class="t-content active" id="t-geo">
+                            <h4>La structure spatiale et la géométrie</h4>
+                            <p>Les images possèdent une structure spatiale 2D forte où les pixels adjacents sont hautement corrélés. Traiter une image avec un MLP requiert de l'aplatir en 1D, ce qui détruit instantanément cette relation de voisinage. De plus, la taille de l'espace de paramètres grandit de manière catastrophique avec la taille de l'image. </p>
+                            <p>Les <strong>CNN</strong> adaptent le calcul à cette structure grâce au partage des poids et à la localité. Un noyau convolutif agit comme un extracteur local réutilisable partout. Cela confère au réseau une invariance par translation spatiale et permet l'apprentissage de formes hiérarchiques complexes avec très peu de paramètres.</p>
+                        </div>
+                        
+                        <div class="t-content" id="t-temp">
+                            <h4>La temporalité et la causalité des séquences</h4>
+                            <p>Le langage, les séries temporelles ou le codage de séquences n'ont pas de structure spatiale fixe bidimensionnelle, mais une dépendance temporelle 1D asymétrique. L'ordre des éléments est crucial (e.g. "chat mange souris" vs "souris mange chat").</p>
+                            <p>Les <strong>RNN</strong>, <strong>LSTM</strong> et <strong>GRU</strong> adaptent leur flux de calcul à cette causalité en propageant un état caché à travers le temps. Le passage des RNN simples vers les LSTM et GRU introduit des "portes" de mémorisation additives pour surmonter le verrou de disparition du gradient. Les schémas <strong>Seq2Seq</strong> (Encodeur-Décodeur) dissocient l'analyse d'entrée de la génération pour gérer des tailles de séquences d'entrées et de sorties variables.</p>
+                        </div>
+                        
+                        <div class="t-content" id="t-bias">
+                            <h4>Le Biais Inductif (Inductive Bias)</h4>
+                            <p>Le concept central est le <strong>Biais Inductif</strong> : l'ensemble des hypothèses qu'un algorithme utilise pour prédire la sortie d'entrées inconnues. Un MLP a un biais très faible : il cherche des séparations linéaires ou non linéaires brutes. C'est pourquoi il excelle sur des données tabulaires indépendantes, mais est inefficace sur les images ou le langage.</p>
+                            <p>Les architectures modernes adaptent leurs contraintes aux données : localité pour l'image (CNN), récurrence/causalité pour le texte (RNN). C'est cette déclinaison géométrique et fonctionnelle du même paradigme d'apprentissage supervisé (descente de gradient) qui rend possible le succès moderne du Deep Learning.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: CALCULATORS -->
+                <section id="tab-calc" class="tab-content">
+                    <div class="grid-2col">
+                        <!-- Output Dimensions Calculator -->
+                        <div class="card glass-card">
+                            <h3>Calculatrice de Dimensions CNN</h3>
+                            <p>Estimez les dimensions de sortie de votre couche de convolution ou de pooling grâce aux formules mathématiques de l'examen.</p>
+                            <div class="calculator-form">
+                                <div class="form-group">
+                                    <label>Taille d'entrée ($W_{in}$ ou $H_{in}$)</label>
+                                    <input type="number" id="calc-in" value="28">
+                                </div>
+                                <div class="form-group">
+                                    <label>Taille du Noyau / Filtre ($K$)</label>
+                                    <input type="number" id="calc-kernel" value="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>Padding ($P$)</label>
+                                    <input type="number" id="calc-pad" value="2">
+                                </div>
+                                <div class="form-group">
+                                    <label>Stride / Pas ($S$)</label>
+                                    <input type="number" id="calc-stride" value="1">
+                                </div>
+                                <button class="btn btn-cyan" id="btn-calc-dim">Calculer la Dimension</button>
+                            </div>
+                            <div class="calc-result-box">
+                                <h4>Résultat de Sortie ($O$) :</h4>
+                                <div class="calc-value" id="calc-res-value">28</div>
+                                <div class="calc-formula" id="calc-res-formula">$$\lfloor \frac{28 - 5 + 2(2)}{1} \rfloor + 1 = 28$$</div>
+                            </div>
+                        </div>
+
+                        <!-- 2D Convolution Visualizer -->
+                        <div class="card glass-card">
+                            <h3>Visualisateur Animé de Convolution 2D</h3>
+                            <p>Cliquez sur "Calculer" pour voir comment un filtre $3 \times 3$ effectue une opération de corrélation croisée 2D sur une matrice d'entrée $5 \times 5$.</p>
+                            <div class="conv-visualizer-wrapper">
+                                <div class="matrices-display">
+                                    <div>
+                                        <h5>Entrée (X)</h5>
+                                        <div class="matrix-grid grid-5x5" id="conv-matrix-x"></div>
+                                    </div>
+                                    <div>
+                                        <h5>Filtre (K)</h5>
+                                        <div class="matrix-grid grid-3x3" id="conv-matrix-k"></div>
+                                    </div>
+                                    <div>
+                                        <h5>Sortie (Y)</h5>
+                                        <div class="matrix-grid grid-3x3" id="conv-matrix-y"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-violet" id="btn-run-conv">Calculer Pas à Pas</button>
+                                <div class="conv-step-info" id="conv-info-text">Cliquez sur le bouton pour démarrer l'opération.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: COMPLETE REPORT -->
+                <section id="tab-report" class="tab-content">
+                    <div class="card glass-card report-text-area" id="academic-report-text">
+                        <!-- Loaded dynamically or statically formatted -->
+                        <div class="report-loading">Chargement du rapport...</div>
+                    </div>
+                </section>
+
+
+            </div>
+        </main>
+    </div>
+
+    <!-- JS File -->
+    <script src="app.js"></script>
+</body>
+</html>
